@@ -134,6 +134,9 @@ form.campos h2 { margin: 0 0 14px; }
 form.campos label { display: block; margin-bottom: 12px; font-weight: 600; font-size: .9rem; }
 form.campos input, form.campos select { display: block; width: 100%; min-width: 0; margin-top: 4px; padding: 10px 12px; min-height: 48px; border: 1px solid var(--linha); border-radius: 12px; background: #fff; font-weight: 400; font-size: 1rem; }
 form.campos input[type="date"] { padding-left: 8px; padding-right: 4px; }
+/* iPhone: sem isto o campo de data fica mais largo que a coluna e encosta ao do lado */
+input[type="date"] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; margin: 0; }
 .duracao { margin: -6px 0 12px; color: var(--suave); font-size: .9rem; }
 .duracao:empty { display: none; }
 .cartao { background: #fff; border-radius: 20px; padding: 18px; box-shadow: var(--sombra); }
