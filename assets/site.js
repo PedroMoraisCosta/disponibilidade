@@ -144,8 +144,13 @@ let marcacoes = []
 
 // Meses com pouca procura: só aparecem se o cliente pedir
 const EPOCA_BAIXA = [
-  { botao: $('#verInicio'), meses: [0, 1], setas: ['↓', '↑'], aberto: false },
-  { botao: $('#verFim'), meses: [10, 11], setas: ['↑', '↓'], aberto: false }
+  {
+    botao: $('#verInicio'),
+    meses: [0, 1, 2],
+    setas: ['↓', '↑'],
+    aberto: false
+  },
+  { botao: $('#verFim'), meses: [9, 10, 11], setas: ['↑', '↓'], aberto: false }
 ]
 
 function desenhar () {
@@ -161,7 +166,9 @@ function desenhar () {
   for (const { botao, meses, setas, aberto } of EPOCA_BAIXA) {
     const nomes = meses.filter(m => m >= desde).map(m => MESES[m])
     botao.hidden = !haEpocaAlta || !nomes.length
-    botao.textContent = `${aberto ? 'Esconder' : 'Ver'} ${nomes.join(' e ')} ${
+    // "A e B" com dois meses; "A, B e C" com três ou mais
+    const lista = nomes.join(', ').replace(/, ([^,]*)$/, ' e $1')
+    botao.textContent = `${aberto ? 'Esconder' : 'Ver'} ${lista} ${
       setas[aberto ? 1 : 0]
     }`
   }
