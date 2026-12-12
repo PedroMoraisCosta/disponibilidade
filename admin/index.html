@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<meta name="referrer" content="no-referrer" />
+		<meta name="theme-color" content="#553835" />
+		<title>Golferias · Gestão</title>
+		<link rel="stylesheet" href="../assets/style.css" />
+	</head>
+	<body>
+		<header class="topo">
+			<h1>Golf<em>erias</em></h1>
+			<span>Gestão de marcações</span>
+		</header>
+		<div id="aviso" role="status" hidden></div>
+
+		<main>
+			<section id="entrar" class="estreito" hidden>
+				<div class="cartao centro">
+					<h2>Entrar</h2>
+					<p>Use a sua conta Google autorizada.</p>
+					<button type="button" id="google" class="principal largo">
+						Entrar com Google
+					</button>
+				</div>
+			</section>
+
+			<section id="gestao" hidden>
+				<form id="novo" class="campos cartao estreito">
+					<h2>Nova marcação</h2>
+				</form>
+
+				<div class="barra-calendario">
+					<div class="segmentos" role="tablist">
+						<button type="button" data-vista="calendario" aria-pressed="true">
+							Calendário
+						</button>
+						<button type="button" data-vista="lista" aria-pressed="false">
+							Lista
+						</button>
+					</div>
+				</div>
+				<div id="anos" class="segmentos"></div>
+
+				<ul id="lista" class="marcacoes" hidden></ul>
+				<div id="vistaCalendario">
+					<div id="legenda"></div>
+					<div id="calendario" class="calendario"></div>
+				</div>
+			</section>
+		</main>
+
+		<dialog id="editar">
+			<form class="campos">
+				<h2>Editar marcação</h2>
+				<div class="lado-a-lado">
+					<label>Entrada <input type="date" name="entrada" required /></label>
+					<label>Saída <input type="date" name="saida" required /></label>
+				</div>
+				<p class="duracao"></p>
+				<div class="lado-a-lado">
+					<label>Nome <input name="nome" autocomplete="off" /></label>
+					<label
+						>Estado
+						<select name="estado"></select
+					></label>
+				</div>
+				<div class="lado-a-lado">
+					<label
+						>Valor (€)
+						<input
+							name="valor"
+							type="number"
+							inputmode="decimal"
+							min="0"
+							step="0.01"
+					/></label>
+					<label
+						>Sinal pago (€)
+						<input
+							name="sinal"
+							type="number"
+							inputmode="decimal"
+							min="0"
+							step="0.01"
+					/></label>
+				</div>
+				<p class="acoes">
+					<button type="button" class="perigo apagar">Apagar</button>
+					<button type="button" class="cancelar">Cancelar</button>
+					<button class="principal">Guardar</button>
+				</p>
+			</form>
+		</dialog>
+
+		<dialog id="confirmar" class="centro">
+    <form method="dialog">
+      <h2>Apagar marcação?</h2>
+      <p></p>
+      <p class="acoes">
+        <button value="nao" autofocus>Não, manter</button>
+        <button value="sim" class="perigo">Sim, apagar</button>
+      </p>
+    </form>
+  </dialog>
+
+<script type="module" src="../assets/admin.js"></script>
+	</body>
+</html>

@@ -1,0 +1,29 @@
+// Colar em: consola do Firebase → Firestore Database → Regras → Publicar.
+// Substituir os emails na consola. Não os escrever aqui: este repositório é público.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function admin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'primeiro@gmail.com',
+          'segundo@gmail.com'
+        ];
+    }
+
+    // Datas e estado: qualquer visitante lê. Não aceita outros campos, como nomes.
+    match /ocupacao/{id} {
+      allow read: if true;
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly(['entrada', 'saida', 'estado']);
+      allow delete: if admin();
+    }
+
+    // Nomes, contactos, valores e notas: só os administradores.
+    match /detalhes/{id} {
+      allow read, write: if admin();
+    }
+  }
+}
