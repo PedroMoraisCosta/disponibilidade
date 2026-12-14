@@ -97,9 +97,12 @@ button.dia:active { transform: none; }
 .prereservado { background: var(--prereservado); }
 .dia.ocupado { background: var(--ocupado); color: #fff; font-weight: 600; }
 .dia.prereservado { background: var(--prereservado); font-weight: 600; }
-.dia.inicio { border-radius: 99px 0 0 99px; margin-left: 2px; }
-.dia.fim { border-radius: 0 99px 99px 0; margin-right: 2px; }
-.dia.inicio.fim { border-radius: 99px; }
+/* Dias de entrada e de saída: metade esquerda é a manhã, metade direita é a tarde. */
+.dia.meio { background: linear-gradient(90deg, var(--manha, var(--papel)) 0 46%, var(--papel) 46% 54%, var(--tarde, var(--papel)) 54%); font-weight: 600; }
+.manha-ocupado { --manha: var(--ocupado); }
+.manha-prereservado { --manha: var(--prereservado); }
+.tarde-ocupado { --tarde: var(--ocupado); }
+.tarde-prereservado { --tarde: var(--prereservado); }
 .dia.passado { opacity: .35; }
 .dia.hoje { box-shadow: inset 0 0 0 2px var(--cacau); }
 .lista-mes { list-style: none; margin: 10px 0 0; padding: 0; }

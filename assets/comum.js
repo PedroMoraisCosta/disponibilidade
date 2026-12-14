@@ -42,19 +42,27 @@ export function desenharCalendario(el, { ano, marcacoes, mostrarMes = () => true
     let dias = '<span></span>'.repeat(vazios);
     for (let d = 1; d <= total; d++) {
       const data = iso(ano, m, d);
-      const marc = marcacoes.find(x => x.entrada <= data && data < x.saida);
-      const classes = ['dia', marc?.estado,
-        marc?.entrada === data && 'inicio',
-        marc && new Date(Date.parse(data) + 86400000).toISOString().slice(0, 10) === marc.saida && 'fim',
+      // Sai-se de manhã e entra-se à tarde: cada metade do dia pode ser de uma marcação diferente.
+      const manha = marcacoes.find(x => x.entrada < data && data <= x.saida);
+      const tarde = marcacoes.find(x => x.entrada <= data && data < x.saida);
+      const marc = tarde ?? manha;
+      const inteiro = manha && manha === tarde;
+      const classes = ['dia',
+        inteiro ? marc.estado : marc && 'meio',
+        !inteiro && manha && `manha-${manha.estado}`,
+        !inteiro && tarde && `tarde-${tarde.estado}`,
         data < agora && 'passado', data === agora && 'hoje'].filter(Boolean).join(' ');
-      const titulo = marc ? ESTADOS[marc.estado] : 'Livre';
+      const nomeDe = x => (detalhes && x.info?.nome) || ESTADOS[x.estado];
+      const titulo = !marc ? 'Livre'
+        : inteiro ? nomeDe(marc)
+        : [manha && `Sai: ${nomeDe(manha)}`, tarde && `Entra: ${nomeDe(tarde)}`].filter(Boolean).join(' · ');
       dias += marc && detalhes
-        ? `<button type="button" class="${esc(classes)}" data-id="${esc(marc.id)}" title="${esc(marc.info?.nome || titulo)}">${d}</button>`
+        ? `<button type="button" class="${esc(classes)}" data-id="${esc(marc.id)}" title="${esc(titulo)}">${d}</button>`
         : `<span class="${esc(classes)}" title="${esc(titulo)}">${d}</span>`;
     }
     dias += '<span></span>'.repeat(42 - vazios - total); // sempre 6 semanas: meses com a mesma altura
     const doMes = detalhes
-      ? marcacoes.filter(x => x.entrada <= iso(ano, m, total) && x.saida > iso(ano, m, 1))
+      ? marcacoes.filter(x => x.entrada <= iso(ano, m, total) && x.saida >= iso(ano, m, 1))
           .sort((a, b) => a.entrada.localeCompare(b.entrada))
       : [];
     return `<article class="mes"><h3>${nome}</h3>
