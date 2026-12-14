@@ -182,6 +182,10 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 
   .filtros button { padding: 8px 18px; border-radius: 99px; font-size: 1rem; }
   .galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .galeria button:first-child { grid-column: span 1; aspect-ratio: 3 / 4; }
+  /* Duas colunas, com os cartões de cada linha à mesma altura. */
+  .colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; max-width: 1060px; margin: 0 auto; }
+  .colunas > div { display: flex; flex-direction: column; }
+  .colunas :is(.atributos, .perto, .mapa) { flex: 1 0 auto; width: 100%; }
 }
 @media (min-width: 960px) {
   .calendario { grid-template-columns: repeat(3, minmax(0, 1fr)); }
