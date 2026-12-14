@@ -107,6 +107,8 @@ button.dia:active { transform: none; }
 .dia.hoje { box-shadow: inset 0 0 0 2px var(--cacau); }
 .lista-mes { list-style: none; margin: 10px 0 0; padding: 0; }
 .lista-mes button { width: 100%; justify-content: flex-start; padding: 4px 6px; border: 0; border-top: 1px solid var(--linha); border-radius: 0; font-weight: 400; }
+.lista-mes small { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--suave); }
+.notas { white-space: pre-line; overflow-wrap: anywhere; }
 .lista-mes span { font-variant-numeric: tabular-nums; color: var(--suave); }
 .erro { color: #a8172b; }
 
@@ -138,7 +140,8 @@ dialog::backdrop { background: #3a2321cc; backdrop-filter: blur(3px); }
 /* Admin */
 form.campos h2 { margin: 0 0 14px; }
 form.campos label { display: block; margin-bottom: 12px; font-weight: 600; font-size: .9rem; }
-form.campos input, form.campos select { display: block; width: 100%; min-width: 0; margin-top: 4px; padding: 10px 12px; min-height: 48px; border: 1px solid var(--linha); border-radius: 12px; background: #fff; font-weight: 400; font-size: 1rem; }
+form.campos input, form.campos select, form.campos textarea { display: block; width: 100%; min-width: 0; margin-top: 4px; padding: 10px 12px; min-height: 48px; border: 1px solid var(--linha); border-radius: 12px; background: #fff; font-weight: 400; font-size: 1rem; }
+form.campos textarea { font-family: inherit; resize: vertical; }
 form.campos input[type="date"] { padding-left: 8px; padding-right: 4px; }
 /* iPhone: sem isto o campo de data fica mais largo que a coluna e encosta ao do lado */
 input[type="date"] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; }

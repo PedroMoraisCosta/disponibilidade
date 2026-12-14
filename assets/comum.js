@@ -69,7 +69,7 @@ export function desenharCalendario(el, { ano, marcacoes, mostrarMes = () => true
       <div class="grelha">${['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map(s => `<b>${s}</b>`).join('')}${dias}</div>
       ${doMes.length ? `<ul class="lista-mes">${doMes.map(x => `<li><button type="button" data-id="${esc(x.id)}">
         <i class="${esc(x.estado)}"></i><span>${dataCurta(x.entrada).slice(0, 5)}–${dataCurta(x.saida).slice(0, 5)}</span>
-        <strong>${esc(x.info?.nome) || 'Sem nome'}</strong></button></li>`).join('')}</ul>` : ''}
+        <strong>${esc(x.info?.nome) || 'Sem nome'}</strong>${x.info?.notas ? `<small>${esc(x.info.notas)}</small>` : ''}</button></li>`).join('')}</ul>` : ''}
     </article>`;
   }).join('');
   el.onclick = e => {

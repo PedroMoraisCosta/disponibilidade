@@ -115,7 +115,7 @@ function desenhar() {
   $('#lista').innerHTML = doAno.map(m => `<li><button type="button" data-id="${esc(m.id)}" class="${passou(m) ? 'passada' : ''}">
     <i class="${esc(m.estado)}"></i><div><strong>${esc(m.info.nome) || 'Sem nome'}</strong>
     <span>${dataCurta(m.entrada)} → ${dataCurta(m.saida)} · ${textoNoites(m.entrada, m.saida)}</span>
-    <span>${ESTADOS[m.estado]}${m.info.valor ? ` · ${esc(m.info.valor)} €` : ''}${m.info.sinal ? ` (sinal ${esc(m.info.sinal)} €)` : ''}${passou(m) ? ' · já passou' : ''}</span></div></button></li>`).join('')
+    <span>${ESTADOS[m.estado]}${m.info.valor ? ` · ${esc(m.info.valor)} €` : ''}${m.info.sinal ? ` (sinal ${esc(m.info.sinal)} €)` : ''}${passou(m) ? ' · já passou' : ''}</span>${m.info.notas ? `<span class="notas">${esc(m.info.notas)}</span>` : ''}</div></button></li>`).join('')
     || `<li class="cartao centro">Ainda não há marcações em ${ano}.</li>`;
 
   desenharCalendario($('#calendario'), { ano, marcacoes, detalhes: true, aoTocar: abrirFormulario });
